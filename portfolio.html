@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vansh Sharma | Hybrid Engineer Portfolio</title>
+
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card:#141414;
+      --soft:#1f1f1f;
+      --text:#e5e5e5;
+      --muted:#a3a3a3;
+      --accent:#9ca3af;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: radial-gradient(1200px 600px at 10% 0%, #151515 0%, #0b0b0b 60%);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(180deg,#111,#0b0b0b);
+      border-bottom:1px solid #222;
+      animation: fadeDown 1s ease;
+    }
+
+    header img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #2a2a2a;
+      filter: grayscale(100%);
+      transition: transform .4s ease, filter .4s ease;
+    }
+    header img:hover{ transform: scale(1.06); filter: grayscale(0%); }
+
+    h1 { margin: 14px 0 6px; font-size: 2.6rem; letter-spacing:.5px; }
+    p.sub { color: var(--muted); margin:0; }
+
+    section { padding: 40px 24px; max-width: 1100px; margin: auto; }
+
+    h2 { margin-bottom: 20px; letter-spacing: .5px; }
+
+    .skills, .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #151515, #111);
+      padding: 20px;
+      border-radius: 16px;
+      border:1px solid #222;
+      transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(0,0,0,.6);
+      background: linear-gradient(180deg,#1a1a1a,#111);
+    }
+
+    .muted{ color: var(--muted); }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      background: #0b0b0b;
+      border-top:1px solid #222;
+      color: var(--muted);
+    }
+
+    /* Animations */
+    @keyframes fadeDown{
+      from{ opacity:0; transform: translateY(-20px);} 
+      to{ opacity:1; transform: translateY(0);} 
+    }
+
+    @keyframes fadeUp{
+      to{ opacity:1; transform: translateY(0);} 
+    }
+
+    /* subtle grid lines */
+    .grid-bg::before{
+      content:"";
+      position:fixed; inset:0;
+      background-image: linear-gradient(#111 1px, transparent 1px), linear-gradient(90deg,#111 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity:.25; pointer-events:none;
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+<header>
+  <img src="meee.jpeg" alt="Vansh Photo">
+  <h1>Vansh Sharma</h1>
+  <p class="sub">Hybrid Engineer • Software Engineering + Data Science</p>
+</header>
+
+<section>
+  <h2>About Me</h2>
+  <p class="muted">I build scalable backend systems and data-driven solutions. Comfortable with system design basics, caching, streaming, and turning ideas into working products.</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card">Java & OOP</div>
+    <div class="card">System Design</div>
+    <div class="card">Redis (Caching)</div>
+    <div class="card">Kafka (Streaming)</div>
+    <div class="card">HTML, CSS, JavaScript</div>
+    <div class="card">Python & Data Analysis</div>
+    <div class="card">MySQL & Databases</div>
+    <div class="card">DSA & Problem Solving</div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card">
+      <h3>Advanced Banking System</h3>
+      <p class="muted">Built a robust banking system using Java and OOP principles with features like account creation, deposits, withdrawals, transaction history, and basic security validation. Integrated database handling for persistent storage and designed modular architecture for scalability.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <p>Email: vanshpandat09@gmail.com</p>
+  <p>Phone: +91-8368332659</p>
+  <p>GitHub: <a href="">GitHub</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/vansh-sharma-b3a285331/"> LinkedIn</a></p>
+</section>
+
+<footer>
+  <p>© 2026 Vansh Sharma</p>
+</footer>
+
+<script>
+  // Scroll reveal animation
+  const cards = document.querySelectorAll('.card');
+  const reveal = () => {
+    const trigger = window.innerHeight * 0.9;
+    cards.forEach(c => {
+      const top = c.getBoundingClientRect().top;
+      if (top < trigger) {
+        c.style.animation = 'fadeUp .6s ease forwards';
+        c.style.animationDelay = (Array.from(cards).indexOf(c) * 0.05) + 's';
+      }
+    });
+  };
+  window.addEventListener('scroll', reveal);
+  window.addEventListener('load', reveal);
+</script>
+
+</body>
+</html>
